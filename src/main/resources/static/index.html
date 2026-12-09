@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rock Paper Scissors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div class="app" id="app">
+    <header>
+      <h1>Rock <span>Paper</span> Scissors</h1>
+      <div class="top-buttons">
+        <button id="btn-mode" class="mini" title="Change game mode">Best of 5</button>
+        <button id="btn-sound" class="mini" title="Sound on/off">&#128266;</button>
+      </div>
+    </header>
+
+    <section class="scoreboard">
+      <div class="score you"><small>YOU</small><b id="score-you">0</b></div>
+      <div class="middle">
+        <small id="round-label">Round 1</small>
+        <div id="streak" class="streak"></div>
+      </div>
+      <div class="score cpu"><small>COMPUTER</small><b id="score-cpu">0</b></div>
+    </section>
+
+    <section class="arena">
+      <div class="hand-wrap">
+        <div id="hand-you" class="hand left">&#9994;</div>
+        <span class="name">You</span>
+      </div>
+      <div id="banner" class="banner">Pick your move!</div>
+      <div class="hand-wrap">
+        <div id="hand-cpu" class="hand right">&#9994;</div>
+        <span class="name">Computer</span>
+      </div>
+    </section>
+
+    <section class="choices">
+      <button class="choice" data-choice="rock"><span class="emoji">&#9994;</span><span>Rock</span><kbd>R</kbd></button>
+      <button class="choice" data-choice="paper"><span class="emoji">&#9995;</span><span>Paper</span><kbd>P</kbd></button>
+      <button class="choice" data-choice="scissors"><span class="emoji">&#9996;&#65039;</span><span>Scissors</span><kbd>S</kbd></button>
+    </section>
+
+    <section class="history">
+      <small>Last rounds</small>
+      <div id="history" class="dots"></div>
+    </section>
+
+    <button id="btn-reset" class="reset">Restart game</button>
+  </div>
+
+  <div id="overlay" class="overlay hidden">
+    <div class="modal">
+      <div id="modal-emoji" class="modal-emoji">&#127942;</div>
+      <h2 id="modal-title">You won the match!</h2>
+      <p id="modal-text"></p>
+      <button id="btn-again" class="again">Play again</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
